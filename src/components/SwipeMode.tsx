@@ -120,7 +120,11 @@ export function SwipeMode({ photos, selected, onKeep, onDrop, onClose }: SwipeMo
               <img src={photo.thumbUrl} alt={photo.name} draggable={false} />
             </span>
             <div className="swipe-meta mono">
-              <span>FR {photo.frame}</span>
+              {/* รูปที่เลือกไว้ = วงดินสอไขรอบเลขเฟรม แบบวงบน contact sheet จริง */}
+              <span className="swipe-frame">
+                FR {photo.frame}
+                {selected.has(photo.id) && <GreaseCircle className="swipe-frame-mark" tilt={-5} />}
+              </span>
               <span>SCORE {Math.round(photo.composite * 100)}</span>
               {photo.groupSize > 1 && <span>STACK ×{photo.groupSize}</span>}
             </div>
@@ -130,7 +134,6 @@ export function SwipeMode({ photos, selected, onKeep, onDrop, onClose }: SwipeMo
                 ? ` · FACE ${Math.round(photo.face.score * 100)} (${photo.face.count} หน้า)`
                 : ' · ไม่พบใบหน้า'}
             </div>
-            {selected.has(photo.id) && <GreaseCircle className="card-mark" tilt={-5} />}
             {dx > SWIPE_THRESHOLD && <span className="swipe-verdict keep mono">KEEP</span>}
             {dx < -SWIPE_THRESHOLD && <span className="swipe-verdict drop mono">DROP</span>}
           </div>

@@ -589,6 +589,21 @@ img {
   letter-spacing: 0.04em;
 }
 
+.swipe-frame {
+  position: relative;
+  display: inline-block;
+  padding: 0 2px;
+}
+
+.swipe-frame-mark {
+  position: absolute;
+  inset: -46% -22%;
+  width: 144%;
+  height: 192%;
+  color: var(--safelight);
+  pointer-events: none;
+}
+
 .swipe-verdict {
   position: absolute;
   top: 14px;
