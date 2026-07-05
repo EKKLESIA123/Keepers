@@ -59,7 +59,9 @@ const NO_FACE: FaceAnalysis = {
  * - ยิ้มไหม จาก mouthSmileLeft/Right
  * คะแนนรวม = สัดส่วนคนลืมตา 70% + สัดส่วนคนยิ้ม 30%
  */
-export async function analyzeFaces(image: HTMLCanvasElement): Promise<FaceAnalysis> {
+export async function analyzeFaces(
+  image: HTMLCanvasElement | ImageBitmap,
+): Promise<FaceAnalysis> {
   const landmarker = await getFaceLandmarker();
   if (!landmarker) {
     return { analyzed: false, count: 0, eyesOpenRatio: 0, smileRatio: 0, score: 0.5 };
